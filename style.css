@@ -1,0 +1,662 @@
+/* ==========================================================
+   CV / Portfolio – Maryem Saad
+   Fichier : cv-portfolio/css/style.css
+   Style inspiré du CV PDF : colonne rose + ligne de temps bordeaux
+   ========================================================== */
+/* ---------- Variables (thème clair) ---------- */
+:root {
+  --rose: #d4437f;
+  --bordeaux: #7b1450;
+  --texte-cv: #9c2160;
+  --fond: #ffffff;
+  --fond-doux: #fdf1f6;
+  --bordure: #f3cfdf;
+  --texte-lateral: #ffffff;
+  --ombre: 0 8px 24px rgba(123, 20, 80, 0.12);
+  --largeur-lateral: 300px;
+  --hauteur-barre: 62px;
+  --transition: 0.3s ease;
+}
+/* ---------- Thème sombre ---------- */
+[data-theme="dark"] {
+  --rose: #a62b63;
+  --bordeaux: #ffb3d1;
+  --texte-cv: #f1c4d8;
+  --fond: #1c0f17;
+  --fond-doux: #2a1622;
+  --bordure: #4a2539;
+  --ombre: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+/* ---------- Réinitialisation ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--hauteur-barre) + 10px);
+}
+body {
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--texte-cv);
+  background: var(--fond);
+  transition: background var(--transition), color var(--transition);
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: var(--rose);
+  text-decoration: none;
+}
+:focus-visible {
+   outline: 3px solid var(--bordeaux);
+  outline-offset: 3px;
+}
+/* ---------- Mise en page générale : 2 colonnes ---------- */
+.page {
+  display: grid;
+  grid-template-columns: var(--largeur-lateral) 1fr;
+  min-height: 100vh;
+}
+.colonne {
+  min-width: 0;
+}
+/* ==========================================================
+   COLONNE LATÉRALE ROSE
+   ========================================================== */
+.lateral {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  padding: 2.2rem 1.6rem;
+  color: var(--texte-lateral);
+  background: var(--rose);
+  transition: background var(--transition);
+}
+/* Découpe courbe sur le bord droit, comme sur le CV */
+.lateral::after {
+  content: "";
+  position: absolute;
+  top: 36%;
+  right: 0;
+  width: 32px;
+  height: 230px;
+  background: var(--fond);
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
+  transition: background var(--transition);
+}
+.lateral__photo {
+  width: 190px;
+  height: 190px;
+  margin: 0 auto 4.5rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+.lateral__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lateral__bloc {
+  margin-bottom: 2.2rem;
+}
+.lateral h2 {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.coordonnees {
+  display: grid;
+  gap: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 300;
+}   
+.coordonnees li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.icone {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: #ffffff;
+}
+.langues {
+  display: grid;
+  gap: 0.6rem;
+  font-weight: 300;
+}
+/* ==========================================================
+   BARRE DE NAVIGATION (haut de la colonne principale)
+   ========================================================== */
+.barre {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--fond);
+  border-bottom: 1px solid var(--bordure);
+  transition: background var(--transition), border-color var(--transition);
+}
+.navbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--hauteur-barre);
+  padding: 0 2rem;
+}
+.navbar__menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.3rem;
+}
+.navbar__menu a {
+  position: relative;
+  display: block;
+  padding: 0.3rem 0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--bordeaux);
+}
+.navbar__menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--rose);
+  transition: width var(--transition);
+}
+.navbar__menu a:hover::after,
+.navbar__menu a.actif::after {
+  width: 100%;
+}
+.theme-toggle {
+  flex: none;
+  width: 40px;
+  height: 40px;
+   margin-left: auto;
+  border-radius: 50%;
+  border: 1px solid var(--bordure);
+  background: var(--fond-doux);
+  color: var(--bordeaux);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.08);
+}
+/* Bouton hamburger (caché sur grand écran) */
+.navbar__burger {
+  display: none;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: var(--fond-doux);
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+.navbar__burger span {
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--bordeaux);
+  transition: transform var(--transition), opacity var(--transition);
+}
+.navbar__burger.ouvert span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.navbar__burger.ouvert span:nth-child(2) {
+  opacity: 0;
+}
+.navbar__burger.ouvert span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+/* ==========================================================
+   LIGNE DE TEMPS (contenu principal)
+   ========================================================== */
+.chronologie {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 3rem 3.6rem;
+}
+.entete {
+  padding: 1.5rem 0 2.5rem;
+}
+.entete h1 {
+  font-size: clamp(2rem, 6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+}
+.entete__titre {
+  margin-top: 1.6rem;
+  font-size: 1rem;
+   font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+/* Blocs de contenu avec un point sur la ligne */
+.bloc {
+  position: relative;
+  padding-bottom: 2.4rem;
+}
+/* Trait vertical bordeaux : un segment par bloc, ils se rejoignent */
+.bloc::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.58rem - 1.5px);
+  top: 1rem;
+  bottom: 0;
+  width: 3px;
+  background: var(--bordeaux);
+  transition: background var(--transition);
+}
+.bloc:last-child::before {
+  bottom: 1rem;
+}
+.bloc h2 {
+  position: relative;
+  margin-bottom: 0.6rem;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+}
+.bloc h2::before {
+  content: "";
+  position: absolute;
+  left: -2.05rem;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: var(--bordeaux);
+  transition: background var(--transition), transform var(--transition);
+}
+.bloc:hover h2::before {
+  transform: translateY(-50%) scale(1.3);
+}
+.sous-titre {
+  margin: 1.4rem 0 0.7rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--bordeaux);
+}
+/* ---------- Éléments (formation, certification, expérience) ---------- */
+.item {
+  margin-bottom: 0.9rem;
+}
+.item__ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.item h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--bordeaux);
+}
+.item__date {
+  flex: none;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+.item__lieu {
+  font-style: italic;
+}
+.liste-puces {
+  margin-top: 0.5rem;
+}
+.liste-puces li {
+  position: relative;
+  padding-left: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+.liste-puces li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+/* ---------- Compétences (étiquettes animées) ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+.tags li {
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--bordeaux);
+  background: var(--fond-doux);
+  border: 1px solid var(--bordure);
+}
+.bloc.visible .tags li {
+  animation: pop 0.5s both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* ---------- Projets ---------- */
+.grille-projets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 0.8rem;
+}   
+.projet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.2rem;
+  border-radius: 14px;
+  border: 1px solid var(--bordure);
+  border-top: 5px solid var(--rose);
+  background: var(--fond-doux);
+  box-shadow: var(--ombre);
+  transition: transform var(--transition);
+}
+.projet:hover {
+  transform: translateY(-5px);
+}
+.projet h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--bordeaux);
+}
+.projet p {
+  flex: 1;
+  font-size: 0.87rem;
+}
+.lien-fleche {
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.lien-fleche:hover {
+  text-decoration: underline;
+}
+/* ---------- Formulaire ---------- */
+.formulaire {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border-radius: 14px;
+  border: 1px solid var(--bordure);
+  background: var(--fond-doux);
+}
+.champ {
+  display: grid;
+  gap: 0.3rem;
+}
+.champ label {
+  font-weight: 600;
+  color: var(--bordeaux);
+}
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: var(--bordeaux);
+  background: var(--fond);
+  border: 2px solid var(--bordure);
+  border-radius: 10px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.champ textarea {
+  resize: vertical;
+}
+.champ input:focus,
+.champ textarea:focus {
+     outline: none;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(212, 67, 127, 0.18);
+}
+.champ.invalide input,
+.champ.invalide textarea {
+  border-color: #dc2626;
+}
+.champ.valide input,
+.champ.valide textarea {
+  border-color: #16a34a;
+}
+.erreur {
+  min-height: 1.2em;
+  font-size: 0.82rem;
+  color: #c81e1e;
+}
+[data-theme="dark"] .erreur {
+  color: #ff8a8a;
+}
+.bouton {
+  justify-self: start;
+  padding: 0.75rem 1.8rem;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--rose);
+  cursor: pointer;
+  box-shadow: var(--ombre);
+  transition: transform var(--transition), background var(--transition);
+}
+.bouton:hover {
+  transform: translateY(-3px);
+  background: var(--bordeaux);
+}
+[data-theme="dark"] .bouton:hover {
+  background: #c4407c;
+}
+.formulaire__succes {
+  font-weight: 600;
+  color: #16a34a;
+}
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: 1.3rem 2rem;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #ffffff;
+  background: var(--rose);
+  transition: background var(--transition);
+}
+/* ---------- Bouton retour en haut ---------- */
+.retour-haut {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+   background: var(--rose);
+  box-shadow: var(--ombre);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(15px);
+  transition: opacity var(--transition), transform var(--transition),
+              visibility var(--transition);
+}
+.retour-haut.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* ---------- Apparition au défilement ---------- */
+.apparition {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.apparition.visible {
+  opacity: 1;
+  transform: none;
+}
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+/* Tablette : colonne latérale plus étroite */
+@media (max-width: 1000px) {
+  :root {
+    --largeur-lateral: 240px;
+  }
+  .lateral {
+    padding: 2rem 1.2rem;
+  }
+  .lateral__photo {
+    width: 160px;
+    height: 160px;
+    margin-bottom: 3.5rem;
+  }
+}
+/* Mobile : une seule colonne, menu hamburger */
+@media (max-width: 768px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+  /* La colonne rose passe au-dessus du contenu */
+  .lateral {
+    position: static;
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1.5rem;
+    padding: 2rem 1.5rem;
+  }
+  .lateral::after {
+    display: none;
+  }
+  .lateral__photo {
+    grid-column: 1 / -1;
+    width: 170px;
+    height: 170px;
+    margin-bottom: 1.8rem;
+  }
+  .lateral__bloc {
+      margin-bottom: 0;
+  }
+  .navbar {
+    padding: 0 1rem;
+  }
+  .navbar__burger {
+    display: flex;
+  }
+  .navbar__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    background: var(--fond);
+    border-bottom: 1px solid var(--bordure);
+    box-shadow: var(--ombre);
+    transition: max-height 0.4s ease;
+  }
+  .navbar__menu.ouvert {
+    max-height: 480px;
+  }
+  .navbar__menu a {
+    padding: 0.8rem 1.4rem;
+  }
+  .navbar__menu a::after {
+    display: none;
+  }
+  .chronologie {
+    padding: 2rem 1.2rem 2.5rem 2.8rem;
+  }
+  .bloc::before {
+    left: calc(-1.48rem - 1.5px);
+  }
+  .bloc h2::before {
+    left: -1.95rem;
+  }
+  .item__ligne {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+/* Petits mobiles : colonne rose sur une seule colonne */
+@media (max-width: 480px) {
+  .lateral {
+    grid-template-columns: 1fr;
+    gap: 1.6rem;
+  }
+  .lateral__photo {
+    margin-inline: auto;
+    margin-bottom: 0.4rem;
+  }
+}
+/* Respect des préférences de mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+   *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .apparition {
+    opacity: 1;
+    transform: none;
+  }
+}
