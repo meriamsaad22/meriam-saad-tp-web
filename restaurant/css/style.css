@@ -1,1 +1,219 @@
+/* Style général */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffaf3;
+    color: #333;
+}
+
+/* Navigation */
+header {
+    background-color: #40251b;
+    padding: 15px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    color: #f5c16c;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: #f5c16c;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Accueil */
+.hero {
+    text-align: center;
+    padding: 120px 20px;
+    background-color: #9b5736;
+    color: white;
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #f5c16c;
+    color: #40251b;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+/* Carte des plats */
+.menu-section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.menu-section h2,
+.about h2,
+.reservation h2 {
+    margin-bottom: 30px;
+    color: #8b4529;
+}
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.plat {
+    background-color: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #00000015;
+    transition: transform 0.3s;
+}
+
+.plat:hover {
+    transform: translateY(-8px);
+}
+
+.plat img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.plat h3 {
+    margin: 15px 0;
+}
+
+.plat p {
+    margin-bottom: 15px;
+}
+
+.plat span {
+    color: #a44c24;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+/* À propos */
+.about {
+    background-color: #f3e2d0;
+    padding: 60px 10%;
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* Réservation */
+.reservation {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.reservation form {
+    max-width: 450px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.reservation input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.reservation button {
+    background-color: #8b4529;
+    color: white;
+    border: none;
+    padding: 13px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.reservation button:hover {
+    background-color: #40251b;
+}
+
+#message {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Pied de page */
+footer {
+    background-color: #40251b;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 2;
+}
+
+/* Responsive : tablette et téléphone */
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 65px;
+        right: 0;
+        background-color: #40251b;
+        width: 100%;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+}
