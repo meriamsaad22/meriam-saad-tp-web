@@ -1,0 +1,185 @@
+
+/* Style général */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f8;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* En-tête */
+
+header {
+    background-color: #6c63ff;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+/* Contenu principal */
+
+main {
+    display: flex;
+    justify-content: center;
+    padding: 40px 15px;
+}
+
+.todo-container {
+    background-color: white;
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.todo-container h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Formulaire */
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 16px;
+    transition: 0.3s;
+}
+
+#add-btn {
+    background-color: #6c63ff;
+    color: white;
+}
+
+#add-btn:hover {
+    background-color: #5148db;
+}
+
+/* Nombre des tâches */
+
+#task-count {
+    margin: 20px 0;
+    font-weight: bold;
+    color: #555;
+}
+
+/* Filtres */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.filter {
+    background-color: #eee;
+}
+
+.filter:hover,
+.filter.active {
+    background-color: #6c63ff;
+    color: white;
+}
+
+/* Liste des tâches */
+
+#task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.task-item span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task-item.completed span {
+    text-decoration: line-through;
+    color: #999;
+}
+
+.task-item input {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.delete-btn {
+    background-color: #ff5c5c;
+    color: white;
+}
+
+.delete-btn:hover {
+    background-color: #df3333;
+}
+
+/* Pied de page */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+/* Responsive : téléphone */
+
+@media (max-width: 500px) {
+
+    .todo-container {
+        padding: 20px 15px;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    #add-btn {
+        width: 100%;
+    }
+
+    .filters {
+        justify-content: center;
+    }
+}
