@@ -1,1 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Délice - Restaurant</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
 
+<body>
+
+    <!-- En-tête -->
+    <header>
+        <nav class="navbar">
+            <h1>Le Délice</h1>
+
+            <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#carte">Notre carte</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#reservation">Réservation</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Section accueil -->
+        <section id="accueil" class="hero">
+            <h2>Bienvenue chez Le Délice</h2>
+            <p>Découvrez des saveurs exceptionnelles.</p>
+            <a href="#carte" class="btn">Découvrir notre carte</a>
+        </section>
+
+        <!-- Section carte -->
+        <section id="carte" class="menu-section">
+            <h2>Notre carte</h2>
+
+            <div class="menu-container">
+
+                <article class="plat">
+                    <img src="images/couscous.jpg"
+                         alt="Plat de couscous tunisien">
+                    <h3>Couscous tunisien</h3>
+                    <p>Un délicieux couscous traditionnel.</p>
+                    <span>18 DT</span>
+                </article>
+
+                <article class="plat">
+                    <img src="images/pizza.jpg"
+                         alt="Pizza margherita">
+                    <h3>Pizza Margherita</h3>
+                    <p>Pizza avec tomate et mozzarella.</p>
+                    <span>15 DT</span>
+                </article>
+
+                <article class="plat">
+                    <img src="images/pates.jpg"
+                         alt="Assiette de pâtes">
+                    <h3>Pâtes italiennes</h3>
+                    <p>Des pâtes avec une sauce savoureuse.</p>
+                    <span>20 DT</span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Section à propos -->
+        <section id="apropos" class="about">
+            <h2>À propos de nous</h2>
+            <p>
+                Le Délice est un restaurant qui propose
+                des plats délicieux dans une ambiance chaleureuse.
+                Notre objectif est de satisfaire nos clients
+                avec des produits de qualité.
+            </p>
+        </section>
+
+        <!-- Section réservation -->
+        <section id="reservation" class="reservation">
+            <h2>Réserver une table</h2>
+
+            <form id="reservation-form">
+
+                <label for="nom">Votre nom :</label>
+                <input type="text" id="nom" required>
+
+                <label for="date">Date :</label>
+                <input type="date" id="date" required>
+
+                <label for="personnes">Nombre de personnes :</label>
+                <input type="number" id="personnes"
+                       min="1" max="20" required>
+
+                <button type="submit">Réserver</button>
+
+                <p id="message"></p>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>Le Délice - Tous droits réservés © 2026</p>
+        <p>Horaires : Tous les jours de 10h à 22h</p>
+        <p>Téléphone : 20 000 000</p>
+        <p>Tunisie</p>
+    </footer>
+
+</body>
+</html>
