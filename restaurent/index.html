@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Dar El Benna</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- En-tête et menu de navigation -->
+  <header class="entete">
+    <a class="logo" href="#accueil">Dar El Benna</a>
+    <button class="hamburger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" 
+aria-controls="menu">&#9776;</button>
+    <nav id="menu" class="menu">
+      <a href="#accueil">Accueil</a>
+      <a href="#carte">La carte</a>
+      <a href="#apropos">À propos</a>
+      <a href="#reservation">Réservation</a>
+    </nav>
+  </header>
+  <main>
+    <section id="accueil" class="accueil">
+      <img class="fleur" src="images/fleur.svg" alt="">
+      <h1>Bienvenue chez Dar El Benna</h1>
+      <p>Marhbe bikom ! La vraie cuisine tunisienne, comme à la maison.</p>
+      <a class="bouton" href="#reservation">Réserver une table</a>
+    </section>
+    <section id="carte" class="section">
+      <h2>La carte</h2>
+      <div class="plats">
+        <article class="plat">
+          <img src="images/brik.jpg.jpeg" alt="Brik doré avec un quartier de citron">
+          <h3>Brik à l'œuf</h3>
+          <p class="prix">6 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/salade.jpg.jpeg" alt="Bol de salade avec tomates et olives">
+          <h3>Salade tunisienne</h3>
+          <p class="prix">8 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/couscous.jpg.jpeg" alt="Assiette de couscous aux légumes">
+          <h3>Couscous</h3>
+          <p class="prix">22 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/makroudh.jpg.jpeg" alt="Trois makroudhs aux dattes">
+          <h3>Makroudh</h3>
+          <p class="prix">7 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/ojja.jpg.jpeg" alt="Poêle d'ojja merguez avec des œufs">
+          <h3>Ojja merguez</h3>
+          <p class="prix">14 DT</p>
+        </article>
+        <article class="plat">
+          <img src="images/lablabi.jpg.jpeg" alt="Bol de lablabi aux pois chiches">
+          <h3>Lablabi</h3>
+          <p class="prix">7 DT</p>
+        </article>
+      </div>
+    </section>
+    <section id="apropos" class="section">
+      <h2>À propos</h2>
+      <p>Dar El Benna est un restaurant familial imaginaire. Nous préparons chaque jour des 
+plats traditionnels avec des produits frais.</p>
+    </section>
+    <section id="reservation" class="section">
+      <h2>Réservation</h2>
+      <form id="formulaire" class="formulaire" novalidate>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom">
+        <p class="erreur" id="erreur-nom" aria-live="polite"></p>
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date">
+        <p class="erreur" id="erreur-date" aria-live="polite"></p>
+        <label for="personnes">Nombre de personnes</label>
+        <input type="number" id="personnes" name="personnes" min="1" max="12">
+        <p class="erreur" id="erreur-personnes" aria-live="polite"></p>
+        <button class="bouton" type="submit">Réserver</button>
+        <p class="succes" id="succes" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="pied">
+    <p>Horaires : mardi au dimanche, de 12h à 23h</p>
+    <p>Adresse : Manouba, Tunisie</p>
+    <p>Téléphone : +216 00 000 000 — E-mail : contact@example.com</p>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - Maryem Saad</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;
+700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <!-- Colonne rose : photo, coordonnées, langues -->
+    <aside class="lateral">
+      <img class="photo" src="image/photo.jpg.jpeg" alt="Photo de Maryem Saad">
+      <section class="bloc">
+        <h2>Coordonnées</h2>
+        <ul>
+          <li>☎ 99958514</li>
+          <li>✉ maryemsaad2006@gmail.com</li>
+          <li>⌂ Tunisie</li>
+        </ul>
+      </section>
+      <section class="bloc">
+        <h2>Langues</h2>
+        <ul>
+          <li>Français</li>
+          <li>Anglais</li>
+          <li>Arabe</li>
+        </ul>
+      </section>
+    </aside>
+    <div class="contenu">
+      <!-- Barre de navigation -->
+      <nav class="menu">
+        <a href="#profil">Profil</a>
+        <a href="#formation">Formation</a>
+        <a href="#experience">Expérience</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#contact">Contact</a>
+        <button id="theme" type="button">Mode sombre</button>
+      </nav>
+      <header class="entete">
+        <h1>Maryem Saad</h1>
+        <p>Étudiante en E-Business | Recherche stage d'été</p>
+      </header>
+      <main class="parcours">
+        <section id="profil" class="etape">
+          <h2>Profil</h2>
+          <p>Étudiante en deuxième année d'E-Business à l'ESEN, curieuse, organisée et dotée 
+d'un bon esprit d'équipe. Motivée et dynamique, je souhaite mettre en pratique mes 
+connaissances en analyse de données et en gestion des bases de données.</p>
+        </section>
+        <section id="certification" class="etape">
+          <h2>Certification</h2>
+          <h3>Certificate: Introduction to Oracle SQL - DataCamp</h3>
+          <p class="date">Oct 28, 2026</p>
+          <ul>
+            <li>Introduction au langage SQL et aux bases de données relationnelles.</li>
+            <li>Compréhension des concepts fondamentaux d'Oracle SQL.</li>
+            <li>Écriture de requêtes SQL pour interroger une base de données.</li>
+            <li>Extraction et consultation des données.</li>
+            <li>Manipulation des données à l'aide de commandes SQL de base.</li>
+          </ul>
+        </section>
+        <section id="formation" class="etape">
+          <h2>Education</h2>
+          <article>
+            <h3>Licence en E-Business</h3>
+            <p class="date">Sept 2025 - présent</p>
+            <p><em>ESEN-Manouba</em></p>
+          </article>
+          <article>
+            <h3>Baccalauréat économie</h3>
+            <p class="date">2024 - 2025</p>
+            <p><em>Lycée technique de Msaken</em></p>
+          </article>
+        </section>
+        <section id="experience" class="etape">
+          <h2>Expérience associative</h2>
+          <h3>Équipe d'organisation (OC Team)</h3>
+          <p class="date">Nov. 2026</p>
+          <p><em>ESENet, 8e édition - ESEN Ambassadeurs</em></p>
+        </section>
+        <section id="competences" class="etape">
+          <h2>Skills</h2>
+          <ul class="competences">
+            <li>Gestion des bases de données (SQL)</li>
+            <li>Analyse de données</li>
+            <li>Résolution de problèmes</li>
+            <li>Esprit d'équipe</li>
+            <li>Organisation</li>
+            <li>Communication</li>
+          </ul>
+        </section>
+        <section id="langages" class="etape">
+          <h2>Langages</h2>
+          <p>SQL, Excel</p>
+        </section>
+        <section id="projets" class="etape">
+          <h2>Projets</h2>
+          <div class="grille">
+            <article class="carte">
+              <h3>Site de restaurant</h3>
+              <p>Site « Dar El Benna » en HTML, CSS et JavaScript.</p>
+              <a href="../restaurant/index.html">Voir le projet</a>
+            </article>
+            <article class="carte">
+              <h3>CV en ligne</h3>
+              <p>Ce site, avec un mode sombre et un formulaire.</p>
+            </article>
+          </div>
+        </section>
+        <section id="contact" class="etape">
+          <h2>Contact</h2>
+          <form id="formulaire" class="formulaire" novalidate>
+            <label for="nom">Nom</label>
+            <input type="text" id="nom" name="nom">
+            <p class="erreur" id="erreur-nom" aria-live="polite"></p>
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email">
+            <p class="erreur" id="erreur-email" aria-live="polite"></p>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+            <p class="erreur" id="erreur-message" aria-live="polite"></p>
+            <button class="bouton" type="submit">Envoyer</button>
+            <p id="succes" aria-live="polite"></p>
+          </form>
+        </section>
+      </main>
+      <footer class="pied">
+        <p>Maryem Saad — Tunisie</p>
+      </footer>
+    </div>
+  </div>
+  <button id="haut" class="haut" type="button" aria-label="Retour en haut" hidden>↑</button>
+  <script src="js/script.js"></script>
+</body>
+</html>

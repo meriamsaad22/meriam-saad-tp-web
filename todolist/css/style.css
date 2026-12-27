@@ -1,0 +1,221 @@
+/* ===== Couleurs ===== */
+:root {
+    --rose: #c2185b;
+    --rose-vif: #e91e63;
+    --rose-clair: #fde4ee;
+    --texte: #4a1530;
+}
+
+/* ===== Style général ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: var(--texte);
+    background: linear-gradient(160deg, #ffd9e8, #fff5f9 50%, #f8bbd0);
+}
+
+/* ===== En-tête ===== */
+header {
+    padding: 3rem 1rem 6rem;
+    text-align: center;
+    color: white;
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.25) 2px, transparent 3px) 0 0 / 2rem 2rem,
+        linear-gradient(135deg, var(--rose), var(--rose-vif));
+    border-radius: 0 0 50% 50% / 0 0 3rem 3rem;
+}
+
+header h1 {
+    margin-bottom: 0.5rem;
+    font-size: 2.4rem;
+}
+
+header h1::before,
+header h1::after {
+    content: " ✿ ";
+}
+
+/* ===== Contenu principal ===== */
+main {
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem 2rem;
+}
+
+/* La carte monte sur l'en-tête */
+.todo-container {
+    position: relative;
+    width: 100%;
+    max-width: 38rem;
+    margin-top: -3.5rem;
+    padding: 2rem;
+    background: white;
+    border: 2px solid #f8bbd0;
+    border-radius: 1.5rem;
+    box-shadow: 0 15px 35px rgba(194, 24, 91, 0.2);
+}
+
+.todo-container h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: var(--rose);
+}
+
+/* ===== Formulaire ===== */
+form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.input-group {
+    display: flex;
+    gap: 0.6rem;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.8rem 1.2rem;
+    font: inherit;
+    border: 2px solid #f8bbd0;
+    border-radius: 2rem;
+}
+
+input:focus {
+    outline: 3px solid rgba(233, 30, 99, 0.3);
+    border-color: var(--rose-vif);
+}
+
+button {
+    padding: 0.7rem 1.2rem;
+    font: inherit;
+    font-weight: bold;
+    border: none;
+    border-radius: 2rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+#add-btn {
+    color: white;
+    background: linear-gradient(135deg, var(--rose), var(--rose-vif));
+    box-shadow: 0 5px 12px rgba(194, 24, 91, 0.35);
+}
+
+/* ===== Nombre des tâches ===== */
+#task-count {
+    margin: 1.5rem 0 1rem;
+    padding: 0.6rem;
+    font-weight: bold;
+    text-align: center;
+    color: var(--rose);
+    border: 2px dashed #f48fb1;
+    border-radius: 1rem;
+}
+
+/* ===== Filtres ===== */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+}
+
+.filter {
+    color: var(--rose);
+    background: var(--rose-clair);
+}
+
+.filter:hover,
+.filter.active {
+    color: white;
+    background: var(--rose);
+}
+
+/* ===== Liste des tâches ===== */
+#task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.7rem;
+    padding: 0.8rem 1rem;
+    background: #fff5f9;
+    border-left: 0.4rem solid var(--rose-vif);
+    border-radius: 0.8rem;
+    transition: 0.3s;
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(194, 24, 91, 0.15);
+}
+
+.task-item span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task-item.completed {
+    border-left-color: #f8bbd0;
+}
+
+.task-item.completed span {
+    text-decoration: line-through;
+    color: #8a6676;
+}
+
+.task-item input {
+    flex: 0 0 auto;
+    width: 1.2rem;
+    height: 1.2rem;
+    accent-color: var(--rose);
+    cursor: pointer;
+}
+
+.delete-btn {
+    color: var(--rose);
+    background: var(--rose-clair);
+}
+
+.delete-btn:hover {
+    color: white;
+    background: #ad1457;
+}
+
+/* ===== Pied de page ===== */
+footer {
+    padding: 1.2rem;
+    text-align: center;
+    color: var(--rose);
+}
+
+/* ===== Responsive : téléphone ===== */
+@media (max-width: 500px) {
+    .todo-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    #add-btn {
+        width: 100%;
+    }
+}

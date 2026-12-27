@@ -1,0 +1,119 @@
+/* ===== Réglages généraux ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  text-align: center;
+  color: #6b1b45;
+  background:
+    radial-gradient(#fff 2px, transparent 3px) 0 0 / 2rem 2rem,
+    linear-gradient(160deg, #ffd1e3, #f3d9ff);
+}
+h1 {
+  color: #b0175c;
+}
+/* Un cœur de chaque côté du titre */
+h1::before,
+h1::after {
+  content: " ♥ ";
+}
+/* ===== La carte du jeu ===== */
+.jeu {
+  max-width: 34rem;
+  margin: 1.5rem auto;
+  padding: 2rem 1rem;
+  background: #fff;
+  border: 3px dashed #f48fb1;
+  border-radius: 2rem;
+  box-shadow: 0 15px 35px rgba(176, 23, 92, 0.2);
+}
+/* ===== Scores (Flexbox) ===== */
+.scores {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.scores p {
+  flex: 1;
+  padding: 0.8rem;
+  font-weight: bold;
+  background: #fde4ee;
+  border-radius: 1.2rem;
+}
+.scores span {
+  display: block;
+  font-size: 2.5rem;
+  color: #b0175c;
+}
+/* ===== Les trois choix (Grid) ===== */
+.choix {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.coup {
+  padding: 1rem;
+  font: inherit;
+  font-weight: bold;
+  color: #6b1b45;
+  background: linear-gradient(145deg, #fff, #ffc4dc);
+  border: 2px solid #f06292;
+  border-radius: 1.5rem;
+}
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+.coup span {
+  display: block;
+  font-size: 3rem;
+}
+.coup:hover {
+  transform: translateY(-6px) rotate(-3deg);
+  box-shadow: 0 8px 18px rgba(176, 23, 92, 0.3);
+}
+/* ===== Résultat ===== */
+#resultat {
+  min-height: 2.5rem;
+  margin: 0.5rem 0;
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #b0175c;
+}
+/* Animation du résultat */
+#resultat.anime {
+  animation: apparition 0.5s;
+}
+@keyframes apparition {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+#reinitialiser {
+  padding: 0.8rem 1.5rem;
+  font: inherit;
+  font-weight: bold;
+  color: #fff;
+  background: #b0175c;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+/* ===== Téléphone ===== */
+@media (max-width: 30rem) {
+  h1 {
+    font-size: 1.4rem;
+  }
+  .choix {
+    grid-template-columns: 1fr;
+  }
+}

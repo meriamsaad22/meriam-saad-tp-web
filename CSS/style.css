@@ -1,0 +1,111 @@
+/* ===== Réglages généraux ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  text-align: center;
+  color: #7d1946;
+  background:
+    radial-gradient(#fff 2px, transparent 3px) 0 0 / 2rem 2rem,
+    linear-gradient(160deg, #ffd1e3, #f3e3ff);
+}
+
+/* ===== En-tête ===== */
+header {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #7d1946, #cc3d79);
+  border: 0.4rem double #fff;
+  border-radius: 2rem;
+  box-shadow: 0 12px 30px rgba(125, 25, 70, 0.3);
+}
+
+h1 {
+  font-size: 2.4rem;
+}
+
+h1::before,
+h1::after {
+  content: " ✿ ";
+}
+
+/* ===== Les 5 projets (Flexbox) ===== */
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  max-width: 50rem;
+  margin: 2rem auto;
+}
+
+nav a {
+  width: 15rem;
+  padding: 1.5rem 1rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #7d1946;
+  text-decoration: none;
+  background: #fff;
+  border-top: 0.6rem solid #cc3d79;
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 16px rgba(125, 25, 70, 0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+nav a:hover,
+nav a:focus {
+  transform: translateY(-8px);
+  box-shadow: 0 14px 28px rgba(125, 25, 70, 0.3);
+}
+
+/* Une icône au-dessus de chaque nom */
+nav a::before {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 2.5rem;
+}
+
+nav a:nth-child(1)::before {
+  content: "👩‍🎓";
+}
+
+nav a:nth-child(2) {
+  border-top-color: #b3121f;
+}
+
+nav a:nth-child(2)::before {
+  content: "🍲";
+}
+
+nav a:nth-child(3) {
+  border-top-color: #e91e63;
+}
+
+nav a:nth-child(3)::before {
+  content: "📝";
+}
+
+nav a:nth-child(4) {
+  border-top-color: #d4af37;
+}
+
+nav a:nth-child(4)::before {
+  content: "🔁";
+}
+
+nav a:nth-child(5) {
+  border-top-color: #9c5fd1;
+}
+
+nav a:nth-child(5)::before {
+  content: "✂️";
+}

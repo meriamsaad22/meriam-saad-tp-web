@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierre Feuille Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Pierre · Feuille · Ciseaux</h1>
+    <p>Choisissez votre coup !</p>
+  </header>
+  <main class="jeu">
+    <!-- Les scores -->
+    <section class="scores" aria-label="Scores">
+      <p>Vous <span id="score-joueur">0</span></p>
+      <p>Ordinateur <span id="score-ordi">0</span></p>
+    </section>
+    <!-- Les trois choix -->
+    <section class="choix" aria-label="Vos choix">
+      <button class="coup" type="button" data-coup="pierre">
+        <span aria-hidden="true">&#9994;</span> Pierre
+      </button>
+      <button class="coup" type="button" data-coup="feuille">
+        <span aria-hidden="true">&#9995;</span> Feuille
+      </button>
+      <button class="coup" type="button" data-coup="ciseaux">
+        <span aria-hidden="true">&#9996;</span> Ciseaux
+      </button>
+    </section>
+    <!-- Le résultat -->
+    <section aria-live="polite">
+      <p id="details">La partie peut commencer.</p>
+      <p id="resultat"></p>
+    </section>
+    <button id="reinitialiser" type="button">Rejouer / Réinitialiser</button>
+  </main>
+  <footer>
+    <p>Projet 5 - Maryem Saad</p>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

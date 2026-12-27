@@ -1,0 +1,263 @@
+/* ===== Couleurs du CV ===== */
+:root {
+  --rose: #cc3d79;
+  --fond: #fff;
+  --texte: #a0285a;
+  --titre: #7d1946;
+  --carte: #fcebf2;
+}
+/* Couleurs du mode sombre */
+body.sombre {
+  --fond: #22141b;
+  --texte: #f5dbe7;
+  --titre: #ff9cc4;
+  --carte: #3a1f2d;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: Poppins, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+/* ===== Colonne rose ===== */
+.lateral {
+  position: relative;
+  padding: 2rem 2.5rem;
+  color: #fff;
+  background: var(--rose);
+}
+.photo {
+  display: block;
+  width: 12rem;
+  height: 12rem;
+  margin: 0 auto 2rem;
+  object-fit: cover;
+  border: 0.35rem solid #fff;
+  border-radius: 50%;
+}
+.bloc {
+  margin-bottom: 2rem;
+}
+.bloc h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+}
+.bloc ul {
+  list-style: none;
+}
+.bloc li {
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+}
+/* ===== Menu ===== */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9rem;
+  background: var(--fond);
+  border-bottom: 1px solid var(--carte);
+}
+.menu a {
+  color: var(--titre);
+  font-weight: 600;
+  text-decoration: none;
+}
+.menu a:hover {
+  text-decoration: underline;
+}
+#theme {
+  padding: 0.3rem 0.9rem;
+  font: inherit;
+  color: #fff;
+  background: var(--rose);
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+/* ===== Nom et titre ===== */
+.entete {
+  padding: 3rem 1.5rem 2rem 3.5rem;
+}
+h1 {
+  font-size: 2.6rem;
+  line-height: 1.2;
+  color: var(--titre);
+  text-transform: uppercase;
+}
+.entete p {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+/* ===== Ligne du parcours avec des points ===== */
+.parcours {
+  margin: 0 1.5rem;
+  border-left: 2px solid var(--titre);
+}
+.etape {
+  position: relative;
+  padding: 0 0 2rem 1.8rem;
+  scroll-margin-top: 8rem;
+}
+.etape h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--titre);
+  text-transform: uppercase;
+}
+/* Le point rond devant chaque titre */
+.etape h2::before {
+  content: "";
+  position: absolute;
+  top: 0.6rem;
+  left: -0.5rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--titre);
+}
+  border-radius: 50%;
+.etape h3 {
+  font-size: 1rem;
+}
+.etape ul {
+  padding-left: 1.2rem;
+}
+.date {
+  font-size: 0.8rem;
+  font-style: italic;
+}
+/* ===== Compétences animées ===== */
+.etape .competences {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+/* Les compétences sont cachées au début */
+.competences li {
+  padding: 0.3rem 1rem;
+  background: var(--carte);
+  border: 1px solid var(--rose);
+  border-radius: 2rem;
+}
+/* Le JavaScript ajoute la classe "visible" */
+.competences.visible li {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ===== Projets (Grid) ===== */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+}
+.carte {
+  padding: 1rem;
+  background: var(--carte);
+  border-top: 0.3rem solid var(--rose);
+  border-radius: 0.6rem;
+  transition: transform 0.3s;
+}
+.carte:hover {
+  transform: translateY(-6px);
+}
+.carte a {
+  color: var(--titre);
+}
+/* ===== Formulaire ===== */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  max-width: 30rem;
+}
+.formulaire input,
+.formulaire textarea {
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid var(--rose);
+  border-radius: 0.4rem;
+}
+.erreur {
+  min-height: 1.5rem;
+  font-size: 0.85rem;
+  color: var(--titre);
+}
+.bouton {
+  padding: 0.7rem;
+  font: inherit;
+  color: #fff;
+  background: var(--rose);
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+/* ===== Pied de page et bouton retour en haut ===== */
+.pied {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+.haut {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.4rem;
+  color: #fff;
+  background: var(--titre);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  cursor: pointer;
+}
+body.sombre .haut {
+  color: #22141b;
+}
+/* ===== Ordinateur : deux colonnes comme le CV ===== */
+@media (min-width: 52rem) {
+  .page {
+    display: grid;
+    grid-template-columns: 19rem 1fr;
+    max-width: 68rem;
+    min-height: 100vh;
+    margin: 0 auto;
+  }
+  /* La colonne est plus large en haut, avec une courbe */
+  .lateral {
+    background: linear-gradient(to right, var(--rose) 93%, transparent 93%);
+  }
+  .lateral::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 19rem;
+    background: var(--rose);
+    border-bottom-right-radius: 3rem 9rem;
+  }
+  .lateral > * {
+    position: relative;
+  }
+  .etape {
+    scroll-margin-top: 4.5rem;
+  }
+}

@@ -1,0 +1,260 @@
+/* ===== Réglages généraux ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, serif;
+  line-height: 1.5;
+  color: #2b2b2b;
+  background: #fff;
+}
+
+/* ===== En-tête et menu (mobile d'abord) ===== */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: #b3121f;
+  border-bottom: 0.4rem double #fff;
+}
+
+.logo,
+.menu a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.hamburger {
+  font-size: 1.6rem;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Sur mobile, le menu est caché */
+.menu {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Le JavaScript ajoute la classe "ouvert" */
+.menu.ouvert {
+  display: flex;
+}
+
+.menu a {
+  padding: 0.6rem 0;
+}
+
+/* ===== Sections ===== */
+/* Accueil : fond rouge avec petits points blancs */
+.accueil {
+  padding: 5rem 1rem;
+  text-align: center;
+  background: radial-gradient(rgba(255, 255, 255, 0.18) 2px, transparent 3px) 0 0 / 2rem 2rem,
+    linear-gradient(160deg, #d7192a, #7a0812);
+  border: 0.6rem double #fff;
+  border-radius: 12rem 12rem 0 0;
+  margin: 1rem;
+  color: #fff;
+  outline: 0.3rem solid #b3121f;
+}
+
+/* Fleur de jasmin au-dessus du titre */
+.fleur {
+  width: 5rem;
+}
+
+h1 {
+  color: #fff;
+  font-size: 2.5rem;
+}
+
+.section {
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+section {
+  scroll-margin-top: 4.5rem;
+}
+
+h2 {
+  margin-bottom: 1.5rem;
+  color: #b3121f;
+}
+
+/* Une fleur de chaque côté des titres */
+h2::before,
+h2::after {
+  content: " ✿ ";
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  color: #fff;
+  text-decoration: none;
+  background: #b3121f;
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+/* ===== Cartes des plats (Grid) ===== */
+.plats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  max-width: 68rem;
+  margin: 0 auto;
+}
+
+.plat {
+  padding-bottom: 1rem;
+  overflow: hidden;
+  background: #fff;
+  border: 0.4rem double #b3121f;
+  border-radius: 6rem 6rem 1rem 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Effet au survol */
+.plat:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.plat img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.prix {
+  font-weight: bold;
+  color: #fff;
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.2rem 1rem;
+  background: #b3121f;
+  border-radius: 2rem;
+}
+
+/* ===== Formulaire ===== */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  max-width: 28rem;
+  margin: 0 auto;
+  text-align: left;
+  padding: 2rem;
+  background: #fff;
+  border: 0.5rem double #b3121f;
+  border-radius: 8rem 8rem 1rem 1rem;
+  box-shadow: 0 10px 25px rgba(179, 18, 31, 0.25);
+}
+
+.formulaire input {
+  padding: 0.6rem;
+  font-size: 1rem;
+  border: 2px solid #b3121f;
+  border-radius: 0.4rem;
+}
+
+.erreur {
+  min-height: 1.5rem;
+  font-size: 0.9rem;
+  color: #b00020;
+}
+
+.succes {
+  margin-top: 1rem;
+  font-weight: bold;
+  color: #1b6b2f;
+}
+
+/* ===== Pied de page ===== */
+.pied {
+  border-top: 0.6rem double #fff;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #fff;
+  background: #7a0812;
+}
+
+/* ===== Décoration rouge ===== */
+.accueil .bouton {
+  color: #b3121f;
+  font-weight: bold;
+  background: #fff;
+}
+
+/* La carte : bande rouge sur toute la largeur */
+#carte {
+  max-width: none;
+  background: linear-gradient(#b3121f, #8c0d18);
+}
+
+#carte h2 {
+  color: #fff;
+}
+
+.plat h3 {
+  padding-top: 0.5rem;
+  color: #8c0d18;
+}
+
+/* À propos : fond rose clair */
+#apropos {
+  max-width: none;
+  background: #fde8ea;
+}
+
+.bouton:hover {
+  transform: scale(1.08);
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Tablette et ordinateur ===== */
+@media (min-width: 48rem) {
+  .hamburger {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    gap: 1.5rem;
+  }
+}
